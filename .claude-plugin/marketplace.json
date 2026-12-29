@@ -1,0 +1,14 @@
+{
+  "name": "frontend-lead-agent",
+  "description": "Plans frontend work into small task cards linted the same way across the crew, reviews frontend branches against a written checklist with a performance budget and runs side-by-side parity reviews when a design is ported to code. Use it when a design decision must become build tasks, when a frontend change needs a review verdict, when a route bundle grew or when a live page has drifted from its approved design.",
+  "owner": {
+    "name": "Bhawesh Tibrewal"
+  },
+  "plugins": [
+    {
+      "name": "frontend-lead-agent",
+      "source": "./",
+      "description": "Plans frontend work into small task cards linted the same way across the crew, reviews frontend branches against a written checklist with a performance budget and runs side-by-side parity reviews when a design is ported to code. Use it when a design decision must become build tasks, when a frontend change needs a review verdict, when a route bundle grew or when a live page has drifted from its approved design."
+    }
+  ]
+}
