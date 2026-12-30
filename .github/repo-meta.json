@@ -1,6 +1,6 @@
 {
   "description": "Frontend Lead Agent: a free, open-source AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It plans frontend work into small task cards linted the same way across the crew. Apache-2.0.",
-  "homepage": "https://github.com/bhaweshtibrewal/xtarvrse-skills",
+  "homepage": "https://bhaweshtibrewal.github.io/xtarvrse-skills/frontend-lead-agent/",
   "topics": [
     "frontend",
     "frontend-development",
