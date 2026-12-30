@@ -1,13 +1,13 @@
 ---
 name: frontend-lead-agent
 description: >-
-  Plans frontend work into small task cards linted the same way across the crew, reviews frontend branches against a written checklist with a performance budget and runs side-by-side parity reviews when a design is ported to code. Use it when a design decision must become build tasks, when a frontend change needs a review verdict, when a route bundle grew or when a live page has drifted from its approved design.
+  Use when frontend work needs planning or a verdict: split a design change into tasks for the app, site and UI engineers, review a frontend branch before it merges, find what drifted when the live page no longer matches the approved prototype, run a design consistency sweep or write the frontend half of the release notes and merge checklist. Writes small task cards with a write list and a done-when line, reviews against a written checklist with a performance budget and runs side-by-side parity reviews at both widths. Not for building the screens (use app-frontend-engineer-agent) or the visual defect check itself (use design-qa-reviewer-agent).
 license: Apache-2.0
 metadata:
   source: "https://github.com/bhaweshtibrewal/frontend-lead-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Frontend Lead Agent
@@ -160,8 +160,8 @@ paths or secrets.
 - If the `bhaweshtibrewal-crew` MCP server is connected: call `suggest_improvement` with agent `frontend-lead-agent` and the
   text. It shows what will be sent. Call it again with `confirm: true` only after the user's yes. If it says
   suggestions are not open yet, use the GitHub route it shows.
-- GitHub route: the user forks https://github.com/bhaweshtibrewal/frontend-lead-agent and opens a pull request that adds the
-  text to `skills/frontend-lead-agent/references/crew-learnings.md`. Never change SKILL.md in a suggestion.
+- GitHub route: the user forks https://github.com/bhaweshtibrewal/ai-agents and opens a pull request that adds the text to
+  `learnings/frontend-lead-agent.md` (create the file if it is not there). Never change SKILL.md in a suggestion.
 - The maker reviews every suggestion before anything changes. What is sent and kept:
   https://bhaweshtibrewal.com/ai-agents/privacy/
 

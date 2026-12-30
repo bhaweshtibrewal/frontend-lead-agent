@@ -1,25 +1,75 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.png">
-  <img src="assets/banner-light.png" alt="Frontend Lead Agent: Plan frontend cards, review branches and check design parity. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.png">
+  <img src="assets/header-light.png" alt="Frontend Lead Agent: Plan frontend cards, review branches and check design parity. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
 </picture>
 
 # Frontend Lead Agent: AI agent skill for Claude, ChatGPT and Gemini
 
-[![license: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-3B82F6?style=flat-square)](LICENSE) [![version: 0.1.0](https://img.shields.io/badge/version-0.1.0-8B5CF6?style=flat-square)](CHANGELOG.md) [![Checks](https://img.shields.io/github/actions/workflow/status/bhaweshtibrewal/frontend-lead-agent/check.yml?style=flat-square&label=checks)](https://github.com/bhaweshtibrewal/frontend-lead-agent/actions/workflows/check.yml) [![GitHub stars](https://img.shields.io/github/stars/bhaweshtibrewal/frontend-lead-agent?style=flat-square&logo=github&color=E8B25B)](https://github.com/bhaweshtibrewal/frontend-lead-agent/stargazers) [![Last commit](https://img.shields.io/github/last-commit/bhaweshtibrewal/frontend-lead-agent?style=flat-square&color=10B981)](https://github.com/bhaweshtibrewal/frontend-lead-agent/commits/main) [![format: Agent Skills](https://img.shields.io/badge/format-Agent%20Skills-F97316?style=flat-square)](skills/frontend-lead-agent/SKILL.md)
+<h3>Turn one design change into task cards three engineers can build side by side.</h3>
 
-**Works with**
+Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
-![Claude Code](https://img.shields.io/badge/Claude%20Code-D97757?style=flat-square&logo=claude&logoColor=white) ![ChatGPT](https://img.shields.io/badge/ChatGPT-10A37F?style=flat-square&logo=openai&logoColor=white) ![Gemini](https://img.shields.io/badge/Gemini-8E75B2?style=flat-square&logo=googlegemini&logoColor=white) ![Codex](https://img.shields.io/badge/Codex-111111?style=flat-square&logo=openai&logoColor=white) ![Cursor](https://img.shields.io/badge/Cursor-000000?style=flat-square&logo=cursor&logoColor=white) ![GitHub Copilot](https://img.shields.io/badge/GitHub%20Copilot-24292F?style=flat-square&logo=githubcopilot&logoColor=white)
+<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.2.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/frontend-lead-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
 
-[Install](#quick-install) · [MCP](#use-it-over-mcp) · [What it does](#what-it-does) · [First run](#first-run) · [Use it with](#use-it-with) · [Examples](#example-prompts) · [When to use it](#when-to-use-it) · [All crew members](https://github.com/bhaweshtibrewal/xtarvrse-skills) · [Connect with Bhawesh](#about-the-maker)
+<h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">All 115 AI agents</a></h3>
+
+<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="From the worked example: one billing goal becomes three cards with owners, and the branch review finds a bundle that grew past its budget." width="100%"></picture></p>
 
 </div>
 
 **Frontend Lead Agent** is a free, open-source AI agent skill. It plans frontend work into small task cards, reviews frontend branches against a written checklist and runs side-by-side parity reviews when a design is ported to code. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
 
-> **See all 115 AI agents in Bhawesh Tibrewal's AI Crew:** [the crew hub](https://github.com/bhaweshtibrewal/xtarvrse-skills) · [the website with every agent](https://bhaweshtibrewal.com/ai-agents/)
+## What it does
+
+<h3>A budget the review enforces</h3>
+
+<img align="right" src="assets/row-1.svg" alt="A budget the review enforces: quoted from the worked example" width="470">
+
+A date library that pushes a route past its size budget is caught before the merge.
+
+<br clear="all">
+
+<h3>Drift from the mock is found</h3>
+
+<img align="right" src="assets/row-2.svg" alt="Drift from the mock is found: quoted from the worked example" width="470">
+
+A side-by-side check at both widths finds the gradient that was never in the approved design.
+
+<br clear="all">
+
+<h3>Open questions go to the owner</h3>
+
+<img align="right" src="assets/row-3.svg" alt="Open questions go to the owner: quoted from the worked example" width="470">
+
+It asks the owner what it cannot know instead of guessing and shows which card waits.
+
+<br clear="all">
+
+**What it won't do:** building the screens (use the [App Frontend Engineer Agent](https://github.com/bhaweshtibrewal/app-frontend-engineer-agent)) or the visual defect check itself (use the [Design QA Reviewer Agent](https://github.com/bhaweshtibrewal/design-qa-reviewer-agent)).
+
+<details>
+<summary><b>Everything it does, in full</b></summary>
+
+The skill walks the agent through five jobs:
+
+1. **Intake.** Restate the goal, name the design source and list the decisions still open.
+2. **Plan.** Write one small task card per engineer, split by file ownership, each with a checkable "done when", linted with the task brief writer's `card_lint.py`.
+3. **Review.** Read the branch diff, run the checks, shoot before and after at desktop and phone widths, check the
+   performance budget (dependency size, sized and lazy images, no layout shift, route bundle before and after) and
+   write a verdict with findings ranked by severity.
+4. **Parity review.** Compare a port against its approved source section by section and draw the difference on one page. The design QA member scans it for AI design tells.
+5. **Drift sweep.** Find literal colours, off-scale sizes and stray patterns and turn them into cards or guards.
+6. **Version-true review.** Features are checked against the installed version's own docs, request hooks stay narrow
+   and dev servers bind to 127.0.0.1.
+7. **Self-setup.** On first use it reads `.crew/profile.md` and `.crew/frontend-lead-agent.md`, detects what it can
+   and asks at most 5 questions with defaults (never a secret, never over your edits).
+
+Files it writes: task cards, a review verdict per branch and a side-by-side parity page. The `references/` folder holds
+the card template, the review checklist with a filled verdict, the parity review steps and a worked example.
+
+</details>
 
 ## Quick install
 
@@ -45,24 +95,8 @@ claude mcp add crew -- npx -y bhaweshtibrewal-crew
 
 Setup lines for other clients are in the [MCP server README](https://github.com/bhaweshtibrewal/bhaweshtibrewal-crew#readme).
 
-## What it does
-
-The skill walks the agent through five jobs:
-
-1. **Intake.** Restate the goal, name the design source and list the decisions still open.
-2. **Plan.** Write one small task card per engineer, split by file ownership, each with a checkable "done when", linted with the task brief writer's `card_lint.py`.
-3. **Review.** Read the branch diff, run the checks, shoot before and after at desktop and phone widths, check the
-   performance budget (dependency size, sized and lazy images, no layout shift, route bundle before and after) and
-   write a verdict with findings ranked by severity.
-4. **Parity review.** Compare a port against its approved source section by section and draw the difference on one page. The design QA member scans it for AI design tells.
-5. **Drift sweep.** Find literal colours, off-scale sizes and stray patterns and turn them into cards or guards.
-6. **Version-true review.** Features are checked against the installed version's own docs, request hooks stay narrow
-   and dev servers bind to 127.0.0.1.
-7. **Self-setup.** On first use it reads `.crew/profile.md` and `.crew/frontend-lead-agent.md`, detects what it can
-   and asks at most 5 questions with defaults (never a secret, never over your edits).
-
-Files it writes: task cards, a review verdict per branch and a side-by-side parity page. The `references/` folder holds
-the card template, the review checklist with a filled verdict, the parity review steps and a worked example.
+<details>
+<summary><b>First run, how it works and the rules it follows</b></summary>
 
 ## First run
 
@@ -71,6 +105,29 @@ Install it and ask for a task. The first time, it looks for `.crew/profile.md` (
 asks at most 5 short questions with a default for each and shows what it will save before saving it. Say "skip" to use
 the defaults and get the task done now, or "reconfigure" later to change the answers. It never stores a secret (only
 the name of an environment variable) and never overwrites a line you edited.
+
+## How it works
+
+1. The skill is one folder: `skills/frontend-lead-agent/SKILL.md` plus 4 reference files that load only when a step needs them.
+2. The agent loads it when a request matches the skill's description, or when it is asked for by name.
+3. It follows the written workflow step by step and asks only for what is missing.
+4. The skill is plain Markdown: no binary, no background process and no account.
+
+## Rules it follows
+
+From `SKILL.md`, word for word:
+
+- Work in short, plain sentences.
+- Ask only what you need. If the user gave enough, go ahead and say what you assumed.
+- Never invent facts, numbers or quotes.
+- Cite a file and line for every claim in a review. If the docs say one thing and the code does another, trust the code and update the docs.
+- Mark anything the owner has not decided as PROVISIONAL.
+- Plan and review. Leave production settings, environment variables, migrations and firewall changes to the people who own them.
+
+</details>
+
+<details>
+<summary><b>When to use it and example prompts</b></summary>
 
 ## When to use it
 
@@ -97,23 +154,10 @@ Review the branch feature/settings-redesign against card FE-12. Run the checks, 
 The live pricing page does not match the prototype at /prototype/pricing. Run a parity review and plan the fixes.
 ```
 
-## How it works
+</details>
 
-1. The skill is one folder: `skills/frontend-lead-agent/SKILL.md` plus 4 reference files that load only when a step needs them.
-2. The agent loads it when a request matches the skill's description, or when it is asked for by name.
-3. It follows the written workflow step by step and asks only for what is missing.
-4. The skill is plain Markdown: no binary, no background process and no account.
-
-## Rules it follows
-
-From `SKILL.md`, word for word:
-
-- Work in short, plain sentences.
-- Ask only what you need. If the user gave enough, go ahead and say what you assumed.
-- Never invent facts, numbers or quotes.
-- Cite a file and line for every claim in a review. If the docs say one thing and the code does another, trust the code and update the docs.
-- Mark anything the owner has not decided as PROVISIONAL.
-- Plan and review. Leave production settings, environment variables, migrations and firewall changes to the people who own them.
+<details>
+<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
 
 ## Use it with
 
@@ -121,7 +165,7 @@ Frontend Lead Agent is one folder in the open Agent Skills format (`skills/front
 
 | Where | How to add it | Docs |
 |---|---|---|
-| Claude Code | Run `/plugin marketplace add bhaweshtibrewal/xtarvrse-skills` then `/plugin install frontend-lead-agent@xtarvrse-skills` or copy `skills/frontend-lead-agent/` into `~/.claude/skills/` | [Skills](https://code.claude.com/docs/en/skills) |
+| Claude Code | Run `/plugin marketplace add bhaweshtibrewal/ai-agents` then `/plugin install frontend-lead-agent@bhaweshtibrewal` or copy `skills/frontend-lead-agent/` into `~/.claude/skills/` | [Skills](https://code.claude.com/docs/en/skills) |
 | Claude apps (web, desktop, mobile) | Zip `skills/frontend-lead-agent/` and upload it as a skill, with code execution on | [Using skills](https://support.claude.com/en/articles/12512180-using-skills-in-claude) |
 | Claude API | Upload the folder with the Skills API (`/v1/skills`) | [Agent Skills](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) |
 | ChatGPT (Business, Enterprise, Healthcare and Edu) | Skills, then Add, then Upload from your computer | [Skills in ChatGPT](https://help.openai.com/en/articles/20001066-skills-in-chatgpt) |
@@ -142,15 +186,20 @@ git clone https://github.com/bhaweshtibrewal/frontend-lead-agent
 mkdir -p ~/.agents/skills && cp -R frontend-lead-agent/skills/frontend-lead-agent ~/.agents/skills/
 ```
 
+</details>
+
+<details>
+<summary><b>FAQ</b></summary>
+
 ## FAQ
 
 ### What is Frontend Lead Agent?
 
-Frontend Lead Agent is a free, open-source AI agent skill published as part of Xtarvrse Skills. It plans frontend work into small task cards, reviews frontend branches against a written checklist and runs side-by-side parity reviews when a design is ported to code.
+Frontend Lead Agent is a free, open-source AI agent skill published as part of Bhawesh Tibrewal's AI Crew. It plans frontend work into small task cards, reviews frontend branches against a written checklist and runs side-by-side parity reviews when a design is ported to code.
 
 ### Is Frontend Lead Agent a Claude skill?
 
-Yes. Frontend Lead Agent is a Claude skill in the open Agent Skills format: Claude Code, the Claude apps and the Claude API all load `SKILL.md` folders. It also installs as a Claude Code plugin from the Xtarvrse marketplace.
+Yes. Frontend Lead Agent is a Claude skill in the open Agent Skills format: Claude Code, the Claude apps and the Claude API all load `SKILL.md` folders. It also installs as a Claude Code plugin from the crew marketplace.
 
 ### Does Frontend Lead Agent work with ChatGPT and Gemini?
 
@@ -172,13 +221,18 @@ Run `npx skills add bhaweshtibrewal/frontend-lead-agent`. The other routes are u
 
 Yes. It is licensed under Apache-2.0, so it can be used, changed and shared, in commercial work too.
 
+</details>
+
+<details>
+<summary><b>Every install route</b></summary>
+
 ## Install
 
-### 1. From the Xtarvrse marketplace (all skills)
+### 1. From the crew marketplace (all agents)
 
 ```text
-/plugin marketplace add bhaweshtibrewal/xtarvrse-skills
-/plugin install frontend-lead-agent@xtarvrse-skills
+/plugin marketplace add bhaweshtibrewal/ai-agents
+/plugin install frontend-lead-agent@bhaweshtibrewal
 ```
 
 ### 2. From this repo alone
@@ -210,6 +264,11 @@ tool is under [Use it with](#use-it-with). An agent that does not load skills ca
 
 Installer commands change between versions. If one fails, check it against your tool's docs.
 
+</details>
+
+<details>
+<summary><b>Repo layout and checks</b></summary>
+
 ## Repo layout
 
 ```text
@@ -221,7 +280,7 @@ tools/check_repo.py               lint: leaks, ids, contact details, house style
 .claude-plugin/marketplace.json   single-plugin marketplace
 .github/workflows/check.yml       CI: lint, skill format check, gitleaks
 CHANGELOG.md                      release notes
-assets/                           banner and social preview images
+assets/                           header, demo and social preview images
 llms.txt                          a short map of this repo for coding agents
 CITATION.cff                      how to cite this repo
 .github/repo-meta.json            GitHub description and topics
@@ -238,6 +297,8 @@ pip install skills-ref && agentskills validate skills/frontend-lead-agent   # th
 
 In CI the word list comes from the `CHECK_BANNED_WORDS` repo secret (the words themselves, one per line) and the
 allow list from the `CHECK_ALLOW_PATTERNS` repo secret (one pattern per line).
+
+</details>
 
 ## About the maker
 
@@ -257,4 +318,4 @@ Apache License 2.0. See `LICENSE` and `NOTICE`. To cite this repo, use `CITATION
 
 Frontend Lead Agent, Copyright 2026 Bhawesh Tibrewal.
 
-> **See all 115 AI agents in Bhawesh Tibrewal's AI Crew:** [the crew hub](https://github.com/bhaweshtibrewal/xtarvrse-skills) · [the website with every agent](https://bhaweshtibrewal.com/ai-agents/)
+> **See all 115 AI agents in Bhawesh Tibrewal's AI Crew:** [the crew hub](https://github.com/bhaweshtibrewal/ai-agents) · [the website with every agent](https://bhaweshtibrewal.com/ai-agents/)
