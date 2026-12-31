@@ -1,6 +1,6 @@
 # Frontend Lead Agent
 
-> Frontend Lead Agent: an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It plans frontend work into small task cards linted the same way across the crew, reviews frontend branches against a written checklist with a performance budget and runs side-by-side parity reviews when a design is ported. Free under Apache-2.0.
+> Frontend Lead Agent: an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. See where the built page differs from the design you approved, down to a lost sentence. Runs side-by-side parity reviews at both widths with a script, writes small task cards with a write list and a done-when line and reviews against a written checklist with a performance budget. Free under Apache-2.0.
 
 Frontend Lead Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
 Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/frontend-lead-agent. Apache-2.0. See NOTICE.
