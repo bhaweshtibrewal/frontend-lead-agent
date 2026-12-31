@@ -19,25 +19,9 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 </div>
 
-**Frontend Lead Agent** is a free, open-source AI agent skill. It plans frontend work into small task cards, reviews frontend branches against a written checklist and runs side-by-side parity reviews when a design is ported to code. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
+**Frontend Lead Agent** is a free, open-source AI agent skill. It compares the page you approved with the page that was built and names what is missing in each section. It also plans frontend work into small task cards and reviews branches against a written checklist. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
 
 ## What it does
-
-**The coding agent says it matches the design. Does it?** Give it the approved page and the built one:
-
-```text
-$ node scripts/parity.mjs scripts/sample/approved.html scripts/sample/built.html
-390 px, light: the built page scrolls sideways by 170 px
-1440 px, light | Lessons booked while you teach | 36.8% differ
-    words missing in the build: "Try it with one pupil"
-    drawings: 1 approved, 0 built
-1440 px, light | One price | 1.8% differ
-    words missing in the build: "Cancel by reply to any email"
-```
-
-Shortened. You also get one page with approved, built and difference beside each other. It needs Playwright in your project and
-tells you how to add it. It does not see pages behind a sign-in, hover and open states, what happens after a click and
-motion while it runs. Run the sample inside `skills/frontend-lead-agent/`.
 
 <h3>A budget the review enforces</h3>
 
@@ -78,6 +62,15 @@ It asks the owner what it cannot know instead of guessing and shows which card w
 7. **With other people.** Cards split by owner, for when you are more than one.
 
 </details>
+
+## What the script does not do
+
+`parity.mjs` needs Playwright in your project and tells you how to add it. It does not see pages behind a sign-in, hover and open states,
+what happens after a click and motion while it runs. To repeat the worked example, run this inside `skills/frontend-lead-agent/`:
+
+```bash
+node scripts/parity.mjs scripts/sample/approved.html scripts/sample/built.html
+```
 
 ## Quick install
 
