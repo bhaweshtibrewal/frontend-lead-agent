@@ -11,7 +11,7 @@
 
 Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
-<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.4.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/frontend-lead-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
+<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.5.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/frontend-lead-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
 
 <h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">The whole AI crew</a></h3>
 
@@ -22,6 +22,22 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 **Frontend Lead Agent** is a free, open-source AI agent skill. It plans frontend work into small task cards, reviews frontend branches against a written checklist and runs side-by-side parity reviews when a design is ported to code. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
 
 ## What it does
+
+**The coding agent says it matches the design. Does it?** Give it the approved page and the built one:
+
+```text
+$ node scripts/parity.mjs scripts/sample/approved.html scripts/sample/built.html
+390 px, light: the built page scrolls sideways by 170 px
+1440 px, light | Lessons booked while you teach | 36.8% differ
+    words missing in the build: "Try it with one pupil"
+    drawings: 1 approved, 0 built
+1440 px, light | One price | 1.8% differ
+    words missing in the build: "Cancel by reply to any email"
+```
+
+Shortened. You also get one page with approved, built and difference beside each other. It needs Playwright in your project and
+tells you how to add it. It does not see pages behind a sign-in, hover and open states, what happens after a click and
+motion while it runs. Run the sample inside `skills/frontend-lead-agent/`.
 
 <h3>A budget the review enforces</h3>
 
@@ -52,22 +68,14 @@ It asks the owner what it cannot know instead of guessing and shows which card w
 <details>
 <summary><b>Everything it does, in full</b></summary>
 
-The skill walks the agent through five jobs:
-
-1. **Intake.** Restate the goal, name the design source and list the decisions still open.
-2. **Plan.** Write one small task card per engineer, split by file ownership, each with a checkable "done when", linted with the task brief writer's `card_lint.py`.
-3. **Review.** Read the branch diff, run the checks, shoot before and after at desktop and phone widths, check the
-   performance budget (dependency size, sized and lazy images, no layout shift, route bundle before and after) and
-   write a verdict with findings ranked by severity.
-4. **Parity review.** Compare a port against its approved source section by section and draw the difference on one page. The design QA member scans it for AI design tells.
-5. **Drift sweep.** Find literal colours, off-scale sizes and stray patterns and turn them into cards or guards.
-6. **Version-true review.** Features are checked against the installed version's own docs, request hooks stay narrow
-   and dev servers bind to 127.0.0.1.
-7. **Self-setup.** On first use it reads `.crew/profile.md` and `.crew/frontend-lead-agent.md`, detects what it can
-   and asks at most 5 questions with defaults (never a secret, never over your edits).
-
-Files it writes: task cards, a review verdict per branch and a side-by-side parity page. The `references/` folder holds
-the card template, the review checklist with a filled verdict, the parity review steps and a worked example.
+1. **Approved against built.** `parity.mjs` matches the sections, compares pictures at 1440 and 390 px and lists what was lost or
+   added.
+2. **Fixes as cards.** Each difference becomes a small task with a result anyone can check.
+3. **Cards for a coding agent.** Files it may change, words copied in, when to stop and ask.
+4. **A verdict on a branch.** At most seven findings with file and line, then approve, approve with fixes or send back.
+5. **A performance block.** Size before and after, new packages, pictures and layout that jumps.
+6. **A consistency sweep.** Colours, sizes and icons outside the system, turned into cards.
+7. **With other people.** Cards split by owner, for when you are more than one.
 
 </details>
 
@@ -100,29 +108,27 @@ Setup lines for other clients are in the [MCP server README](https://github.com/
 
 ## First run
 
-Install it and ask for a task. The first time, it looks for `.crew/profile.md` (facts every crew member shares) and
-`.crew/frontend-lead-agent.md` (this role's answers). If they are missing it detects what it can from your project,
-asks at most 5 short questions with a default for each and shows what it will save before saving it. Say "skip" to use
-the defaults and get the task done now, or "reconfigure" later to change the answers. It never stores a secret (only
-the name of an environment variable) and never overwrites a line you edited.
+You get a first result from what you point at, before any question. Then the skill reads `.crew/profile.md` (shared by every
+crew member) and `.crew/frontend-lead-agent.md` if they exist, asks at most 3 short questions with defaults and offers to save the
+answers. Say "skip" to use the defaults or "reconfigure" later. It never stores a secret (only the name of an environment
+variable) and never overwrites a line you edited.
 
 ## How it works
 
-1. The skill is one folder: `skills/frontend-lead-agent/SKILL.md` plus 4 reference files that load only when a step needs them.
+1. The skill is one folder: `skills/frontend-lead-agent/SKILL.md`, one script with a sample and reference files that load only when a
+   step needs them.
 2. The agent loads it when a request matches the skill's description, or when it is asked for by name.
-3. It follows the written workflow step by step and asks only for what is missing.
-4. The skill is plain Markdown: no binary, no background process and no account.
+3. It gives a first result, then asks only for what is missing.
+4. The script runs on Node with your own Playwright. It opens the two pages you name and nothing else. No account.
 
 ## Rules it follows
 
 From `SKILL.md`, word for word:
 
-- Work in short, plain sentences.
-- Ask only what you need. If the user gave enough, go ahead and say what you assumed.
-- Never invent facts, numbers or quotes.
-- Cite a file and line for every claim in a review. If the docs say one thing and the code does another, trust the code and update the docs.
-- Mark anything the owner has not decided as PROVISIONAL.
-- Plan and review. Leave production settings, environment variables, migrations and firewall changes to the people who own them.
+- Every finding names the file and line or the section, and says how to fix it.
+- Contrast and pixels are measured, not judged by eye.
+- The one who built it does not approve it alone. You compare, the founder looks.
+- Never invent facts, numbers or quotes. Not checked is said as "not checked".
 
 </details>
 
@@ -274,6 +280,8 @@ Installer commands change between versions. If one fails, check it against your 
 ```text
 skills/frontend-lead-agent/SKILL.md          the workflow (Agent Skills format)
 skills/frontend-lead-agent/references/       playbooks, templates and checklists
+skills/frontend-lead-agent/scripts/   the comparison script and two sample pages
+tests/                            tests (python3 tests/run_all.py, needs Node, browser tests need Playwright)
 AGENTS.md                         the same workflow for other agents
 tools/check_repo.py               lint: leaks, ids, contact details, house style
 .claude-plugin/plugin.json        plugin manifest
@@ -292,6 +300,7 @@ CITATION.cff                      how to cite this repo
 export CHECK_BANNED_WORDS=path/to/banned-words.txt   # your own private list, one word per line, never committed
 python3 tools/check_repo.py --generic   # --generic: the video-study checks (post ids, view counts, captions) are off
 gitleaks detect --source .
+python3 tests/run_all.py   # needs Node. Browser tests run when PLAYWRIGHT_DIR names a folder with Playwright
 pip install skills-ref && agentskills validate skills/frontend-lead-agent   # the skills-ref package installs agentskills
 ```
 

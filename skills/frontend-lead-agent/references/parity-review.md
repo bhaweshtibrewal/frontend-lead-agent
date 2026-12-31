@@ -1,6 +1,7 @@
 # Parity review: porting an approved design to code
 
 Tests can pass while a port still drops graphics, crowds a hero or breaks a layout. A parity review catches that.
+`scripts/parity.mjs` does steps 1, 3 and 5 and most of 2. Do the rest by hand: hover, open menus, sign-in, motion.
 
 ## Steps
 
@@ -18,7 +19,7 @@ Tests can pass while a port still drops graphics, crowds a hero or breaks a layo
 4. **Measure, do not guess.** Run an automated pass for contrast, sideways overflow and console errors on every page.
 5. **Build one side-by-side page.** Source on the left, port on the right, per section and per width. The person who
    decides should see the difference drawn.
-6. **A second person signs off.** The builder never approves their own port.
+6. **Someone else looks.** The builder never approves their own port. Alone with a coding agent: the script compares, you look.
 
 ## Findings format
 

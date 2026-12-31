@@ -2,6 +2,17 @@
 
 All notable changes to Frontend lead are listed here. Versions follow semantic versioning.
 
+## v0.5.0
+
+- New: `scripts/parity.mjs` compares an approved page with the built one, section by section, at 1440 and 390 px. It writes one
+  page with both pictures and the difference, and lists words, buttons, images and drawings that exist on one side only. It
+  needs Playwright and says so when it is missing. A page that did not load is never a pass.
+- New: a sample pair of pages, a worked example made with it and tests. The browser tests need Playwright and say when they are
+  skipped.
+- Changed: a founder with a coding agent is the default. Planning for a team moved to the references.
+- Fixed: the card template had a note for the author inside the card itself.
+- `SKILL.md` is shorter and gives a first result before it asks.
+
 ## v0.4.0
 
 - When a task belongs to another agent and the crew's MCP server is not connected, this agent names the one that fits and asks before it opens anything. It never follows a web page.

@@ -1,11 +1,9 @@
 # Task card template
 
-Use one card per engineer. A card should fit in one sitting and touch files no other open card touches.
+One card per sitting, for a person or for a coding agent. It touches files no other open card touches. The Task Brief Writer
+Agent's `card_lint.py` can check a card, if you have that agent.
 
 ```markdown
-Before a card goes out, lint it with the Task Brief Writer Agent's `card_lint.py` so cards read the same across the
-crew. Keep this template in step with that linter rather than adding fields of your own.
-
 ## Card FE-<n>: <one line goal>
 
 Owner: <app frontend | website frontend | UI engineer>
