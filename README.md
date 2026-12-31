@@ -2,12 +2,12 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.png">
-  <img src="assets/header-light.png" alt="Frontend Lead Agent: Plan frontend cards, review branches and check design parity. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
+  <img src="assets/header-light.png" alt="Frontend Lead Agent: See where the built page differs from the design you approved, down to a lost sentence. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
 </picture>
 
 # Frontend Lead Agent: AI agent skill for Claude, ChatGPT and Gemini
 
-<h3>Turn one design change into task cards three engineers can build side by side.</h3>
+<h3>See where the built page differs from the design you approved, down to a lost sentence.</h3>
 
 Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
@@ -15,7 +15,7 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 <h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">The whole AI crew</a></h3>
 
-<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="From the worked example: one billing goal becomes three cards with owners, and the branch review finds a bundle that grew past its budget." width="100%"></picture></p>
+<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="From the worked example: the coding agent reports that the page matches. The comparison finds two lost sentences, a lost drawing and sideways scroll on a phone." width="100%"></picture></p>
 
 </div>
 
@@ -23,25 +23,33 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 ## What it does
 
+<h3>Words count more than pixels</h3>
+
+<img align="right" src="assets/row-1.svg" alt="Words count more than pixels: quoted from the worked example" width="470">
+
+A picture comparison alone would have let this pass.
+
+<br clear="all">
+
+<h3>Each finding becomes a task card</h3>
+
+<img align="right" src="assets/row-2.svg" alt="Each finding becomes a task card: quoted from the worked example" width="470">
+
+The card says what to change, where and when it is done.
+
+<br clear="all">
+
 <h3>A budget the review enforces</h3>
 
-<img align="right" src="assets/row-1.svg" alt="A budget the review enforces: quoted from the worked example" width="470">
+<img align="right" src="assets/row-3.svg" alt="A budget the review enforces: quoted from the worked example" width="470">
 
 A date library that pushes a route past its size budget is caught before the merge.
 
 <br clear="all">
 
-<h3>Drift from the mock is found</h3>
-
-<img align="right" src="assets/row-2.svg" alt="Drift from the mock is found: quoted from the worked example" width="470">
-
-A side-by-side check at both widths finds the gradient that was never in the approved design.
-
-<br clear="all">
-
 <h3>Open questions go to the owner</h3>
 
-<img align="right" src="assets/row-3.svg" alt="Open questions go to the owner: quoted from the worked example" width="470">
+<img align="right" src="assets/row-4.svg" alt="Open questions go to the owner: quoted from the worked example" width="470">
 
 It asks the owner what it cannot know instead of guessing and shows which card waits.
 
@@ -62,15 +70,6 @@ It asks the owner what it cannot know instead of guessing and shows which card w
 7. **With other people.** Cards split by owner, for when you are more than one.
 
 </details>
-
-## What the script does not do
-
-`parity.mjs` needs Playwright in your project and tells you how to add it. It does not see pages behind a sign-in, hover and open states,
-what happens after a click and motion while it runs. To repeat the worked example, run this inside `skills/frontend-lead-agent/`:
-
-```bash
-node scripts/parity.mjs scripts/sample/approved.html scripts/sample/built.html
-```
 
 ## Quick install
 
@@ -151,6 +150,20 @@ Review the branch feature/settings-redesign against card FE-12. Run the checks, 
 
 ```text
 The live pricing page does not match the prototype at /prototype/pricing. Run a parity review and plan the fixes.
+```
+
+</details>
+
+<details>
+<summary><b>What it does not do</b></summary>
+
+## What the script does not do
+
+`parity.mjs` needs Playwright in your project and tells you how to add it. It does not see pages behind a sign-in, hover and open states,
+what happens after a click and motion while it runs. To repeat the worked example, run this inside `skills/frontend-lead-agent/`:
+
+```bash
+node scripts/parity.mjs scripts/sample/approved.html scripts/sample/built.html
 ```
 
 </details>
