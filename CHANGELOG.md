@@ -2,6 +2,12 @@
 
 All notable changes to Frontend lead are listed here. Versions follow semantic versioning.
 
+## v0.5.1
+
+- The page has a new title: "Frontend Lead: ship the page you approved, not one like it". What it runs in stands in the first line under it.
+- New part "Make this agent better": how to report a wrong answer or change the text in the browser, without a terminal.
+- `tools/check_repo.py` is the crew's current copy.
+
 ## v0.5.0
 
 - New: `scripts/parity.mjs` compares an approved page with the built one, section by section, at 1440 and 390 px. It writes one
