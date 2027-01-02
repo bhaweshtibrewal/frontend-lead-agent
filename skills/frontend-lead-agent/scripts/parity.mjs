@@ -45,7 +45,7 @@ export function toUrl(p) {
 
 const words = (t) => (t.toLowerCase().match(/[\p{L}\p{N}]+/gu) || []);
 const norm = (t) => t.replace(/\s+/g, ' ').trim();
-const key = (t) => words(t).join(' ');
+const key = (t) => (t.toLowerCase().match(/[\p{L}\p{N}]+|[\p{Sc}%+]/gu) || []).join(' '); // $49 is not \u20ac49, 20% is not 20
 
 export function likeness(a, b) {
   const x = new Set(words(a)), y = new Set(words(b));

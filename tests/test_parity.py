@@ -54,6 +54,17 @@ def test_facts_count_repeats_quotes_and_numbers():
     assert "Buy" in got[2] and "images: 1 approved, 0 built" in got and "(+50%)" in got[-1]
 
 
+# Found in the script sweep of 2 January 2027. This failed before v0.5.3.
+def test_another_currency_or_percent_sign_is_a_difference():
+    g = {"images": 0}
+    def facts(a, b):
+        s, d = ({"texts": [x], "actions": [x], "graphics": g, "height": 100} for x in (a, b))
+        return node(f"console.log(JSON.stringify(p.compareFacts({json.dumps(s)}, {json.dumps(d)})))")
+    for a, b in (("$49", "\u20ac49"), ("Save 20%", "Save 20"), ("500+ shops", "500 shops")):
+        assert facts(a, b)[:2] == [f'words missing in the build: "{a}"', f'words only in the build: "{b}"'], (a, b)
+    assert facts("$ 49 a month", "$49 a month.") == []
+
+
 def browser_dir():
     d = os.environ.get("PLAYWRIGHT_DIR") or str(SKILL.parents[1])
     ok = subprocess.run(["node", "-e", "require.resolve('playwright')"], cwd=d, capture_output=True).returncode == 0

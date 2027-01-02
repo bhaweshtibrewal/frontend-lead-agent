@@ -2,6 +2,10 @@
 
 All notable changes to Frontend lead are listed here. Versions follow semantic versioning.
 
+## v0.5.3
+
+- Fixed: `parity.mjs` did not list a changed currency, percent or plus sign: "$49" and "€49" counted as the same words, also "20%" and "20".
+
 ## v0.5.2
 
 - The public text no longer names specific AI tools: it says any AI assistant or agent.
