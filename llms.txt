@@ -1,19 +1,19 @@
 # Frontend Lead Agent
 
-> Frontend Lead Agent: an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. See where the built page differs from the design you approved, down to a lost sentence. Runs side-by-side parity reviews at both widths with a script, writes small task cards with a write list and a done-when line and reviews against a written checklist with a performance budget. Free under Apache-2.0.
+> Frontend Lead Agent: an AI agent skill for any AI assistant or agent. See where the built page differs from the design you approved, down to a lost sentence. Runs side-by-side parity reviews at both widths with a script, writes small task cards with a write list and a done-when line and reviews against a written checklist with a performance budget. Free under Apache-2.0.
 
 Frontend Lead Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
 Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/frontend-lead-agent. Apache-2.0. See NOTICE.
 Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
-Licence: Apache-2.0. Version: 0.5.1. The skill file is the source of truth for the workflow.
+Licence: Apache-2.0. Version: 0.5.2. The skill file is the source of truth for the workflow.
 
 Self-setup: on first use it reads .crew/profile.md and .crew/frontend-lead-agent.md, detects what it can and asks at most 5 questions with defaults; "reconfigure" asks again.
 
 ## Use it with
 
-- Claude Code, the Claude apps and the Claude API: load `skills/frontend-lead-agent/SKILL.md` (Agent Skills format)
-- ChatGPT (Business, Enterprise, Healthcare and Edu) and the Gemini app: upload the skill folder as a skill
-- Codex, Antigravity, Gemini CLI, Cursor (now Grok Build), GitHub Copilot, Devin Desktop, OpenCode and goose: copy the folder into `.agents/skills/`
+- Any AI assistant or agent that loads the Agent Skills format: load `skills/frontend-lead-agent/SKILL.md`
+- A chat assistant that takes skill uploads: upload the skill folder as a skill
+- A coding agent or a local agent: copy the folder into `.agents/skills/`
 - Any other agent: follow `AGENTS.md`
 
 ## Docs
@@ -30,7 +30,7 @@ Self-setup: on first use it reads .crew/profile.md and .crew/frontend-lead-agent
 ## Install
 
 - Skills installer: `npx skills add bhaweshtibrewal/frontend-lead-agent`
-- Claude Code: `/plugin marketplace add bhaweshtibrewal/frontend-lead-agent` then `/plugin install frontend-lead-agent@frontend-lead-agent`
+- A plugin marketplace: `/plugin marketplace add bhaweshtibrewal/frontend-lead-agent` then `/plugin install frontend-lead-agent@frontend-lead-agent`
 
 ## Optional
 
